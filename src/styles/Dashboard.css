@@ -1,0 +1,505 @@
+/* =========================================
+GLOBAL
+========================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+.crm-screen{
+width:100%;
+min-height:100vh;
+
+background:
+linear-gradient(
+135deg,
+#0f172a 0%,
+#112240 50%,
+#1e293b 100%
+);
+
+overflow:hidden;
+}
+
+/* =========================================
+HEADER
+========================================= */
+
+.top-bar{
+height:80px;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+padding:0 35px;
+
+background:
+rgba(15,23,42,.85);
+
+backdrop-filter:blur(15px);
+
+border-bottom:
+1px solid rgba(255,255,255,.08);
+
+position:relative;
+
+z-index:100;
+}
+
+.app-title{
+font-size:28px;
+font-weight:800;
+
+background:
+linear-gradient(
+90deg,
+#22d3ee,
+#3b82f6
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* =========================================
+STATUS DROPDOWN
+========================================= */
+
+.status-dropdown{
+min-width:220px;
+height:50px;
+
+border-radius:14px;
+
+padding:0 15px;
+
+border:
+1px solid rgba(255,255,255,.12);
+
+  background:#1e293b;
+
+color:white;
+
+outline:none;
+}
+
+.status-dropdown option{
+background:#1e293b;
+}
+
+/* =========================================
+PROFILE ICON
+========================================= */
+
+.profile-icon{
+width:55px;
+height:55px;
+
+border-radius:50%;
+
+background:
+linear-gradient(
+135deg,
+#06b6d4,
+#2563eb
+);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+color:white;
+font-size:24px;
+
+cursor:pointer;
+
+box-shadow:
+0 0 20px rgba(59,130,246,.4);
+
+transition:.3s;
+}
+
+.profile-icon:hover{
+transform:scale(1.08);
+}
+
+/* =========================================
+AGENT DETAILS
+========================================= */
+
+.profile-popup{
+position:absolute;
+
+ top:100px;
+   right:25px;
+
+width:300px;
+
+background:
+rgba(30,41,59,.95);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+border-radius:20px;
+
+backdrop-filter:blur(15px);
+
+padding:24px;
+
+box-shadow:
+0 15px 35px rgba(0,0,0,.35);
+}
+
+.profile-popup h3{
+color:#22d3ee;
+margin-bottom:20px;
+}
+
+.profile-popup p{
+color:#cbd5e1;
+margin-bottom:12px;
+}
+
+/* =========================================
+BODY
+========================================= */
+
+.crm-content{
+height:calc(100vh - 80px);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:30px;
+}
+
+.crm-placeholder{
+
+width:800px;
+
+background:
+rgba(255,255,255,.04);
+
+border:
+1px solid rgba(255,255,255,.05);
+
+backdrop-filter:blur(10px);
+
+border-radius:28px;
+
+padding:60px;
+
+text-align:center;
+}
+
+.crm-placeholder h1{
+font-size:52px;
+font-weight:800;
+
+color:white;
+
+margin-bottom:20px;
+}
+
+.crm-placeholder p{
+color:#94a3b8;
+
+font-size:20px;
+
+line-height:1.8;
+}
+
+/* =========================================
+HEADPHONE BUTTON
+========================================= */
+
+.widget-launcher{
+position:fixed;
+
+right:30px;
+bottom:30px;
+
+width:72px;
+height:72px;
+
+border-radius:50%;
+
+background:
+linear-gradient(
+135deg,
+#06b6d4,
+#2563eb
+);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:30px;
+
+cursor:pointer;
+
+box-shadow:
+0 0 30px rgba(59,130,246,.4);
+
+transition:.3s;
+}
+
+.widget-launcher:hover{
+transform:scale(1.08);
+}
+
+/* =========================================
+CALL WIDGET
+========================================= */
+
+.call-widget{
+    position:fixed;
+
+    right:25px;
+
+    top:95px;      /* add this */
+
+    bottom:110px;   /* add this */
+
+    width:360px;
+    height:500px;
+
+background:
+rgba(15,23,42,.97);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+border-radius:24px;
+
+overflow:hidden;
+
+backdrop-filter:blur(20px);
+
+box-shadow:
+0 20px 45px rgba(0,0,0,.45);
+
+animation:popup .25s ease;
+}
+
+@keyframes popup{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.widget-header{
+height:65px;
+
+background:
+linear-gradient(
+135deg,
+#06b6d4,
+#2563eb
+);
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+padding:0 20px;
+
+color:white;
+}
+
+.widget-header h3{
+font-size:20px;
+}
+
+.close-widget{
+cursor:pointer;
+}
+
+/* =========================================
+WIDGET BODY
+========================================= */
+
+.widget-body{
+text-align:center;
+padding:25px 20px;
+}
+
+.widget-body h2{
+color:white;
+margin-bottom:20px;
+}
+
+.caller-number{
+color:white;
+font-size:22px;
+font-weight:700;
+
+margin-bottom:15px;
+}
+
+.call-timer{
+font-size:42px;
+font-weight:800;
+
+color:#22d3ee;
+
+margin-bottom:15px;
+}
+
+.call-status{
+display:inline-block;
+
+padding:10px 18px;
+
+border-radius:25px;
+
+background:
+rgba(16,185,129,.12);
+
+border:
+1px solid rgba(16,185,129,.25);
+
+color:#10b981;
+
+font-weight:700;
+}
+
+/* =========================================
+ACCEPT REJECT
+========================================= */
+
+.widget-buttons{
+position:absolute;
+bottom:25px;
+
+width:100%;
+
+display:flex;
+justify-content:center;
+
+gap:12px;
+}
+
+.accept-btn,
+.reject-btn{
+width:130px;
+height:48px;
+
+border:none;
+border-radius:12px;
+
+color:white;
+font-weight:700;
+
+cursor:pointer;
+}
+
+.accept-btn{
+background:
+linear-gradient(
+135deg,
+#10b981,
+#16a34a
+);
+}
+
+.reject-btn{
+background:
+linear-gradient(
+135deg,
+#ef4444,
+#dc2626
+);
+}
+
+/* =========================================
+CONTROLS
+========================================= */
+
+.call-controls{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+
+gap:12px;
+
+padding:10px 15px;
+}
+
+.control-btn{
+width:80px;
+height:80px;
+
+border-radius:50%;
+
+border:
+1px solid rgba(255,255,255,.08);
+
+background:
+rgba(255,255,255,.08);
+
+color:white;
+
+cursor:pointer;
+
+font-size:12px;
+font-weight:600;
+
+transition:.25s;
+}
+
+.control-btn:hover{
+background:
+rgba(59,130,246,.25);
+}
+
+.disconnect-btn{
+width:220px;
+height:52px;
+
+border:none;
+border-radius:30px;
+
+background:
+linear-gradient(
+135deg,
+#ef4444,
+#dc2626
+);
+
+color:white;
+
+font-weight:700;
+
+margin-top:10px;
+
+cursor:pointer;
+}
+
+/* CCP */
+
+.hidden-ccp{
+position:absolute;
+left:-9999px;
+}
+.top-bar{
+    display:grid;
+    grid-template-columns:250px 1fr 80px;
+    align-items:center;
+}
+.app-title{
+    text-align:center;
+}
